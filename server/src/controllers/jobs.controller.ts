@@ -93,7 +93,7 @@ export const updateJob = async (req: Request, res: Response) => {
     if (title !== undefined) { updates.push(`title=$${values.length + 1}`); values.push(title); }
     if (description !== undefined) { updates.push(`description=$${values.length + 1}`); values.push(description || null); }
     if (status !== undefined) { updates.push(`status=$${values.length + 1}`); values.push(status); }
-    if (due_date !== undefined) { updates.push(`due_date=$${values.length + 1}`); values.push(due_date); }
+    if (due_date !== undefined) { updates.push(`due_date=$${values.length + 1}`); values.push(due_date || null); }
     if (deal_value !== undefined) { updates.push(`deal_value=$${values.length + 1}`); values.push(deal_value); }
 
     if (updates.length === 0) return res.status(400).json({ message: "No valid field provided" });

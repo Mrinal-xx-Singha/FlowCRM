@@ -22,7 +22,7 @@ export const createJobSchema = z.object({
         title: z.string().min(1, "Title is required").trim(),
         description: z.string().trim().optional().or(z.literal("")),
         status: z.enum(allowStatuses).optional().default("pending"),
-        due_date: z.string().refine((date) => !Number.isNaN(Date.parse(date)), {
+        due_date: z.string().refine((date) =>date === "" || !Number.isNaN(Date.parse(date)), {
             message: "Invalid date format",
         }).optional(),
         deal_value: z.number().min(0).optional(),
@@ -39,7 +39,7 @@ export const updateJobSchema = z.object({
         title: z.string().min(1, "Title cannot be empty").trim().optional(),
         description: z.string().trim().optional().or(z.literal("")),
         status: z.enum(allowStatuses).optional(),
-        due_date: z.string().refine((date) => !Number.isNaN(Date.parse(date)), {
+        due_date: z.string().refine((date) =>date === "" ||  !Number.isNaN(Date.parse(date)), {
             message: "Invalid date format",
         }).optional(),
         deal_value: z.number().min(0).optional(),
