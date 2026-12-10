@@ -86,10 +86,14 @@ export function JobForm({ onSuccessCallback, jobId, initialData }: JobFormProps)
   });
 
   const onSubmit :SubmitHandler<JobFormValues> = (data) => {
+    const payload = {
+      ...data,
+      due_date:data.due_date || undefined
+    }
     if (jobId) {
-      updateMutation.mutate(data);
+      updateMutation.mutate(payload);
     } else {
-      createMutation.mutate(data);
+      createMutation.mutate(payload);
     }
   };
 
@@ -131,7 +135,7 @@ export function JobForm({ onSuccessCallback, jobId, initialData }: JobFormProps)
           <Label htmlFor="deal_value">Deal Value (₹)</Label>
           <div className="relative">
             <span className="absolute left-3 top-2.5 text-sm text-muted-foreground">₹</span>
-            <Input id="deal_value" type="number" className="pl-7" placeholder="50000" {...form.register("deal_value", { valueAsNumber: true })} />
+            <Input id="deal_value" type="number" className="pl-7" placeholder="50000" {...form.register("deal_value",{setValueAs:(v)=>(v ==="" || v === null || v === undefined ? undefined : Number(v))})} />
           </div>
           {form.formState.errors.deal_value && (
             <p className="text-xs text-destructive">{form.formState.errors.deal_value.message}</p>
