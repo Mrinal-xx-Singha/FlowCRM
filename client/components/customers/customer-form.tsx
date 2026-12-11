@@ -50,9 +50,14 @@ export function CustomerForm({ onSuccessCallback, initialData }: CustomerFormPro
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["customers"] });
+      queryClient.invalidateQueries({queryKey:["dashboard"]})
+      if(isEditing && initialData?.id){
+        queryClient.invalidateQueries({queryKey:["customer",String(initialData.id)]})
+      }
+
       if (!isEditing) form.reset();
       if (onSuccessCallback) onSuccessCallback();
-      toast.success("Customer created!")
+      toast.success(isEditing ? "Customer updated" : "Customer created!")
     },
     onError: (error: any) => {
       console.error("Failed to save customer:", error);
