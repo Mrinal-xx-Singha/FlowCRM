@@ -228,6 +228,18 @@ const seedDemoDataHandler = async (req: Request, res: Response) => {
   try {
     await client.query("BEGIN")
 
+    const existing = await client.query(
+
+      `SELECT
+   (SELECT COUNT(*) FROM customers WHERE user_id = $1) AS c,
+   (SELECT COUNT(*) FROM jobs WHERE user_id =$1) AS j`,
+    [userId])
+
+    if(Number(existing.rows[0].c ) > 0 || Number(existing.rows[0].j) > 0){
+      await client.query("ROLLBACK")
+      return res.status(400).json({error:"Demo data can only be seeded into an empty account."})
+    }
+
     // 1. Insert 4 realistic Customers (uses ON CONFLICT to prevent duplicates)
 
     const customersQuery = `

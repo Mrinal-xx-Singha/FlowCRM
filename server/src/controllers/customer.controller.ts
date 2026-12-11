@@ -84,6 +84,9 @@ export const updateCustomer = async (req: Request, res: Response) => {
     
     return res.status(200).json({ customer: result.rows[0] });
   } catch (error) {
+    if(typeof error === "object" && error !== null && "code" in error &&  error.code === "23505"){
+      return res.status(409).json({message:"A customer with this email already exists"})
+    }
     return res.status(500).json({ message: "Internal server error" });
   }
 };
