@@ -30,6 +30,7 @@ export function JobsBoard({ searchQuery }: { searchQuery?: string }) {
     onSuccess: () => {
       // Invalidate queries quietly in the background
       queryClient.invalidateQueries({ queryKey: ["jobs"] });
+      queryClient.invalidateQueries({queryKey:["dashboard"]});
     },
     onError: () => {
       // Revert to server state on error

@@ -233,11 +233,11 @@ const seedDemoDataHandler = async (req: Request, res: Response) => {
       `SELECT
    (SELECT COUNT(*) FROM customers WHERE user_id = $1) AS c,
    (SELECT COUNT(*) FROM jobs WHERE user_id =$1) AS j`,
-    [userId])
+      [userId])
 
-    if(Number(existing.rows[0].c ) > 0 || Number(existing.rows[0].j) > 0){
+    if (Number(existing.rows[0].c) > 0 || Number(existing.rows[0].j) > 0) {
       await client.query("ROLLBACK")
-      return res.status(400).json({error:"Demo data can only be seeded into an empty account."})
+      return res.status(400).json({ error: "Demo data can only be seeded into an empty account." })
     }
 
     // 1. Insert 4 realistic Customers (uses ON CONFLICT to prevent duplicates)
@@ -296,18 +296,18 @@ const seedDemoDataHandler = async (req: Request, res: Response) => {
 
     await client.query("COMMIT")
     return res.status(201).json({
-      message:"Sample pipeline data loaded successfully!!"
+      message: "Sample pipeline data loaded successfully!!"
     })
 
 
   } catch (error) {
     await client.query("ROLLBACK")
-    console.error("Error seeding demo data:",error)
-    return res.status(500).json({error:"Failed to seed demo data"})
+    console.error("Error seeding demo data:", error)
+    return res.status(500).json({ error: "Failed to seed demo data" })
 
-  }finally{
+  } finally {
     client.release()
   }
 }
 
-export { dashboardSummaryHandler, upcomingRemindersHandler, recentJobsHandler,seedDemoDataHandler };
+export { dashboardSummaryHandler, upcomingRemindersHandler, recentJobsHandler, seedDemoDataHandler };

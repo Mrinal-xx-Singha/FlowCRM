@@ -60,6 +60,7 @@ export function JobForm({ onSuccessCallback, jobId, initialData }: JobFormProps)
     mutationFn: (data: JobFormValues) => jobsApi.createJob(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["jobs"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
       toast.success("Job created successfully!");
       form.reset();
       if (onSuccessCallback) onSuccessCallback();
@@ -75,6 +76,7 @@ export function JobForm({ onSuccessCallback, jobId, initialData }: JobFormProps)
     mutationFn: (data: JobFormValues) => jobsApi.updateJob({ id: jobId, ...data }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["jobs"] });
+      queryClient.invalidateQueries({queryKey:["dashboard"]})
       toast.success("Job updated successfully!");
       if (onSuccessCallback) onSuccessCallback();
     },
