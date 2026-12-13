@@ -35,6 +35,7 @@ const CustomerDetailsPage = () => {
 
 
   const customerData = customer?.customer;
+  const isDirty = notes !== (customerData?.notes || "")
   const linkedJobs = jobData?.jobs?.filter((j: any) => j.customer_id === Number(customerId)) || [];
 
   // Sync local notes state whenever server customer data is loaded
@@ -231,7 +232,7 @@ const CustomerDetailsPage = () => {
                         >Saving...</span>
                       </>
 
-                    ) : updateNotesMutation.isSuccess ? (
+                    ) : updateNotesMutation.isSuccess && !isDirty ? (
                       <>
                         <Check
                           className='h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400'
